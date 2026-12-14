@@ -107,3 +107,4 @@ ul.why li::before{content:none}ul.why li{border-top:4px solid var(--rose)}ul.why
 footer .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}footer h3{font-size:.95rem;color:var(--ink);margin-bottom:.6rem}footer ul{list-style:none;padding:0}footer li{padding:.18rem 0}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .copy{margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.85rem}
 @media(max-width:820px){footer .fg{grid-template-columns:1fr 1fr}}
+.card{min-height:0}.card .art{width:100%;height:auto;display:block;margin:.9rem 0 1rem;filter:drop-shadow(0 6px 10px rgba(58,47,63,.18))}

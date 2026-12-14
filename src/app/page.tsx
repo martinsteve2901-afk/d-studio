@@ -1,6 +1,7 @@
 import Link from "next/link";
 import StampBoard from "@/components/StampBoard";
 import Brk from "@/components/Brk";
+import Art from "@/components/Art";
 import { Pricing, FAQ, CTA } from "@/components/Parts";
 import { projects, services } from "@/config/site";
 const cats = [
@@ -32,7 +33,7 @@ export default function Home() {
     <Brk label="Selected work" i={2} />
     <section style={{ paddingTop: 0 }}><div className="wrap"><h2>A closer look at what we create.</h2>
       <p className="sub">These are self-initiated concept projects and personal explorations, not client work. They will be replaced with real projects as they are completed.</p>
-      <div className="work">{projects.map(p => <div className={`card ${p.k}`} key={p.t}><small>{p.tag}</small><h3>{p.t}</h3></div>)}</div>
+      <div className="work">{projects.map(p => <div className={`card ${p.k}`} key={p.t}><small>{p.tag}</small><Art k={p.k} /><h3>{p.t}</h3></div>)}</div>
       <div className="btnrow"><Link className="btn fill" href="/work">View all projects</Link></div></div></section>
 
     <Brk label="Why D/Studio" i={3} />

@@ -1,0 +1,27 @@
+export const site = {
+  name: "D/Studio", descriptor: "Digital & Creative Studio",
+  tagline: "Good businesses deserve a great digital presence.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://dhavanstudio.in",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "", phone: process.env.NEXT_PUBLIC_PHONE || "",
+  email: process.env.NEXT_PUBLIC_EMAIL || "", instagram: process.env.NEXT_PUBLIC_INSTAGRAM || "",
+  location: "Mandvi, Kutch, Gujarat, India",
+};
+export const nav: [string, string][] = [["Home","/"],["Services","/services"],["Work","/work"],["About","/about"],["Pricing","/pricing"],["Contact","/contact"]];
+export const waLink = (m = "Hi D/Studio, I’d like to discuss a project.") => site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(m)}` : null;
+export const prices: [string, string][] = [["Single-page website","₹2,999"],["Small business website","₹4,999"],["Professional business website","₹7,999"],["E-commerce website","₹11,999"],["Logo design concepts","₹999"],["Social media poster","₹299"],["Promotional video","₹999"],["Google Business Profile setup","₹999"],["Website maintenance","₹499/month"]];
+export const faqs: [string, string][] = [["What kind of businesses do you work with?","Local shops, restaurants, clinics, hotels, startups and professionals: anyone who needs a clearer digital presence."],["Do you work with businesses outside Gujarat?","Yes. Local businesses come first, but projects run remotely for clients across India."],["How much does a website cost?","Websites start at ₹2,999. The final quote depends on pages, features and scope, and is confirmed after we talk."],["How long does a website take to complete?","It depends on scope and how quickly feedback arrives. We agree a timeline before work begins."],["Can you redesign my existing website?","Yes. We review what you have and improve its design, structure and performance."],["Do you provide website maintenance?","Yes, from ₹499/month for updates and small improvements."],["Can you help with branding and social media creatives?","Yes: logo concepts, brand identity, posters, banners and social media creatives."],["Do you provide Google Business Profile services?","Yes. We set up and optimize your profile so customers can find and contact you. We can’t guarantee rankings."],["How do I get started?","Send an enquiry on the contact page or message us on WhatsApp with a few details about your business."]];
+export type Service = { slug: string; title: string; short: string; intro: string; items: string[]; prices: number[]; fit: string };
+export const services: Service[] = [
+ { slug:"website-development", title:"Website development", short:"Business websites, landing pages, e-commerce and custom web apps.", intro:"Modern, responsive and functional websites designed around how your business actually works.", items:["Business websites","Landing pages","Portfolio websites","E-commerce websites","Shopify development","Custom web applications","Website redesign","Website maintenance"], prices:[0,1,2,3,8], fit:"Businesses that need a clear, fast website customers can trust and use from a phone." },
+ { slug:"branding-design", title:"Branding and graphic design", short:"Logos, identities, posters, banners and social media creatives.", intro:"Visual identities and creative assets that make your business more recognizable.", items:["Logo design concepts","Brand identity","Social media creatives","Posters and promotional designs","Banners and catalogues","Marketing creatives"], prices:[4,5], fit:"New brands, and established shops that want a more consistent, professional look." },
+ { slug:"ai-video", title:"AI-assisted video and content", short:"Promotional videos, reels and campaign content.", intro:"Short promotional videos and reels made with AI-assisted tools and finished with a designer’s eye.", items:["AI-assisted promotional videos","Reels and campaign content","Product and offer showcases","Festival and launch promotions"], prices:[6], fit:"Businesses that want eye-catching promotional content without a large production budget." },
+ { slug:"local-business", title:"Digital solutions for local businesses", short:"Google Business Profile, WhatsApp, catalogues and local SEO foundations.", intro:"Practical setups that make a local business easier to discover and contact.", items:["Google Business Profile setup and optimization","Google Maps presence assistance","Local SEO foundations","WhatsApp Business setup","Digital catalogues","Online enquiry solutions","Basic workflow automation"], prices:[7], fit:"Shops and service businesses that rely on local customers finding and contacting them." },
+];
+export const projects = [
+ { t:"Business website", tag:"Concept project", k:"k1", d:"A clean, multi-page site for a small service business." },
+ { t:"Restaurant website", tag:"Concept project", k:"k2", d:"Menu, gallery and table enquiries in one calm layout." },
+ { t:"Fashion brand identity", tag:"Personal exploration", k:"k3", d:"Logo, palette and type for an imagined clothing label." },
+ { t:"Social media campaign", tag:"Personal exploration", k:"k4", d:"A set of festival posts and stories with one visual system." },
+ { t:"Promotional video", tag:"Concept project", k:"k5", d:"A short vertical reel concept for a local shop." },
+ { t:"E-commerce website", tag:"Concept project", k:"k6", d:"A simple catalogue and enquiry flow for a jewellery store." },
+];

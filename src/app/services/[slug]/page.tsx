@@ -7,7 +7,7 @@ import { services } from "@/config/site";
 export function generateStaticParams() { return services.map(s => ({ slug: s.slug })); }
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const s = services.find(x => x.slug === params.slug);
-  return s ? { title: s.title, description: s.short, alternates: { canonical: `/services/${s.slug}` } } : {};
+  return s ? { title: `${s.title} in Mandvi, Kutch`, description: `${s.short} From D/Studio in Mandvi, Kutch, Gujarat.`, alternates: { canonical: `/services/${s.slug}` } } : {};
 }
 export default function Service({ params }: { params: { slug: string } }) {
   const s = services.find(x => x.slug === params.slug); if (!s) notFound();

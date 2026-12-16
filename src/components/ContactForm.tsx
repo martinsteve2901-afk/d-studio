@@ -16,7 +16,7 @@ export default function ContactForm({ initial = "" }: { initial?: string }) {
     setSt("loading"); setMsg("");
     try {
       const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) }); const j = await r.json();
-      if (j.ok) setSt("done"); else { setSt("fail"); setMsg(j.error || "Please check the highlighted fields."); if (j.errors) setErrs(j.errors); }
+      if (j.ok) { setSt("done"); (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "generate_lead", { method: "contact_form" }); } else { setSt("fail"); setMsg(j.error || "Please check the highlighted fields."); if (j.errors) setErrs(j.errors); }
     } catch { setSt("fail"); setMsg("Network error. Please try again or use WhatsApp."); }
   }
   if (st === "done") return <p role="status" style={{ marginTop: "2rem", fontFamily: "var(--head)", fontSize: "1.4rem" }}>Thanks, your enquiry has been sent. We’ll get back to you soon.</p>;
